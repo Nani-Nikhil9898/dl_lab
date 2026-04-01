@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS - Cross Domain AI Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="brand-row">
+        <h1 class="brand">NEXUS</h1>
+        <span class="pulse-dot" aria-hidden="true"></span>
+      </div>
+      <p class="subtitle">your AI across every platform</p>
+
+      <section class="search-panel">
+        <div class="search-row">
+          <input id="promptInput" type="text" placeholder="Ask me anything... 'I want to unwind with something about space'">
+          <button id="discoverBtn">Discover</button>
+        </div>
+        <div class="suggestion-row">
+          <button class="suggestion-chip" data-suggestion="Space documentaries">Space documentaries</button>
+          <button class="suggestion-chip" data-suggestion="Lo-fi music for focus">Lo-fi music for focus</button>
+          <button class="suggestion-chip" data-suggestion="Tech news today">Tech news today</button>
+          <button class="suggestion-chip" data-suggestion="Comedy podcasts">Comedy podcasts</button>
+        </div>
+      </section>
+
+      <p id="narrative" class="narrative"></p>
+    </header>
+
+    <section id="resultsArea" class="results-area">
+      <div class="filters">
+        <button class="filter-pill active" data-domain="all">All</button>
+        <button class="filter-pill" data-domain="youtube">YouTube</button>
+        <button class="filter-pill" data-domain="movies">Movies</button>
+        <button class="filter-pill" data-domain="music">Music</button>
+        <button class="filter-pill" data-domain="podcasts">Podcasts</button>
+        <button class="filter-pill" data-domain="news">News</button>
+      </div>
+
+      <div id="errorWrap" class="error-wrap">
+        <p id="errorMessage">Something went wrong.</p>
+        <button id="retryBtn" class="retry-btn">Retry</button>
+      </div>
+
+      <div id="recommendationGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <div class="footer-badge">Powered by Gemini 1.5 Flash + LangGraph</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
